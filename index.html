@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sapthagiri NPS University — Student Exam Fee Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Banner Header -->
+    <header class="top-banner" role="banner">
+      <div class="banner-photo-layer" aria-hidden="true">
+        <svg class="banner-backdrop-svg" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b2a4a" />
+              <stop offset="50%" stop-color="#253b6e" />
+              <stop offset="100%" stop-color="#13203d" />
+            </linearGradient>
+            <radialGradient id="spotGrad" cx="45%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#4e73df" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#16223e" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="220" fill="url(#bgGrad)" />
+          <rect width="1440" height="220" fill="url(#spotGrad)" />
+          <!-- Subtle campus / hall architectural lines and silhouettes matching photo texture -->
+          <g opacity="0.18" fill="#cbd5e1">
+            <circle cx="240" cy="115" r="26" />
+            <path d="M195 220 c0-42 90-42 90 0z" />
+            <circle cx="380" cy="108" r="28" />
+            <path d="M332 220 c0-45 96-45 96 0z" />
+            <circle cx="530" cy="118" r="24" />
+            <path d="M488 220 c0-40 84-40 84 0z" />
+            <circle cx="715" cy="96" r="30" />
+            <path d="M662 220 c0-52 106-52 106 0z" />
+            <circle cx="885" cy="105" r="27" />
+            <path d="M836 220 c0-46 98-46 98 0z" />
+            <circle cx="1045" cy="112" r="25" />
+            <path d="M1000 220 c0-44 90-44 90 0z" />
+            <circle cx="1210" cy="108" r="28" />
+            <path d="M1160 220 c0-48 100-48 100 0z" />
+          </g>
+          <!-- Subtle geometric screen backdrop shapes -->
+          <rect x="610" y="25" width="160" height="90" rx="10" fill="none" stroke="#93c5fd" stroke-opacity="0.14" stroke-width="2" />
+          <rect x="970" y="34" width="120" height="72" rx="8" fill="none" stroke="#93c5fd" stroke-opacity="0.12" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="banner-overlay" aria-hidden="true"></div>
+
+      <div class="banner-inner container">
+        <!-- Left Brand Identity -->
+        <a href="#top" class="brand-lockup" aria-label="Sapthagiri NPS University Home">
+          <div class="crest-wrap">
+            <svg class="university-crest" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer shield -->
+              <path
+                d="M8 10 L32 4 L56 10 V34 C56 50 44 62 32 68 C20 62 8 50 8 34 V10 Z"
+                fill="rgba(255,255,255,0.12)"
+                stroke="#ffffff"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <!-- Inner shield border -->
+              <path
+                d="M13 14 L32 9 L51 14 V33 C51 46 41 56 32 61 C23 56 13 46 13 33 V14 Z"
+                stroke="#ffffff"
+                stroke-width="1.2"
+                stroke-opacity="0.85"
+                fill="none"
+              />
+              <!-- Crest top sun/star emblem -->
+              <circle cx="32" cy="21" r="4.5" stroke="#ffffff" stroke-width="1.5" />
+              <path d="M32 14 V16 M32 26 V28 M25 21 H27 M37 21 H39" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+              <!-- Open book / knowledge pillar -->
+              <path d="M20 34 C24 31 29 32 32 35 C35 32 40 31 44 34 V45 C40 42 35 43 32 46 C29 43 24 42 20 45 V34 Z" stroke="#ffffff" stroke-width="1.5" fill="rgba(255,255,255,0.18)" />
+              <line x1="32" y1="35" x2="32" y2="46" stroke="#ffffff" stroke-width="1.4" />
+              <!-- Bottom motto ribbon -->
+              <path d="M18 52 H46" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M23 56 H41" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.85" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">SAPTHAGIRI NPS</div>
+            <div class="brand-subtitle">UNIVERSITY</div>
+            <div class="brand-tagline">UNMATCHED EXCELLENCE, UNLIMITED POTENTIAL</div>
+          </div>
+        </a>
+
+        <!-- Right Header Controls -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="searchToggleBtn"
+            aria-label="Search fees or subjects"
+            title="Search"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+
+          <div class="popover-anchor">
+            <button
+              type="button"
+              class="icon-btn"
+              id="notifBtn"
+              aria-label="Notifications"
+              title="Notifications"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-dot" id="notifDot"></span>
+            </button>
+            <div class="header-popover hidden" id="notifPopover" role="dialog" aria-label="Notifications">
+              <div class="popover-header">Notifications</div>
+              <div class="popover-list" id="notifList">
+                <div class="popover-item">
+                  <strong>SEM 3 Examination Fee Open</strong>
+                  <span>8 subjects × ₹500 (Total ₹4,000) due before 30/11/2026.</span>
+                </div>
+                <div class="popover-item">
+                  <strong>Hall Ticket Generation</strong>
+                  <span>Instant exam receipt generated upon payment confirmation.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="header-divider" aria-hidden="true"></span>
+
+          <div class="popover-anchor">
+            <button
+              type="button"
+              class="profile-btn"
+              id="profileBtn"
+              aria-label="Student Profile Menu"
+            >
+              <span class="avatar-circle" aria-hidden="true">
+                <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="36" height="36" rx="18" fill="#dbeafe" />
+                  <circle cx="18" cy="14" r="6" fill="#334155" />
+                  <path d="M7 33 C7 25 29 25 29 33 Z" fill="#1e293b" />
+                  <path d="M13 24 L18 29 L23 24" fill="#e2e8f0" />
+                </svg>
+              </span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="header-popover hidden" id="profilePopover" role="dialog" aria-label="Student Info">
+              <div class="popover-header">Student Portal (Open MVP)</div>
+              <div class="profile-meta">
+                <div><strong>Name:</strong> Aarav Sharma</div>
+                <div><strong>USN:</strong> 25BECSE042</div>
+                <div><strong>Program:</strong> B.E. CSE — SEM 3</div>
+                <div><strong>Academic Year:</strong> 2627</div>
+              </div>
+              <div class="popover-footer">
+                <button type="button" class="btn-reset-demo" id="resetDemoBtn">Reset Demo Payments</button>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="menuToggleBtn"
+            aria-label="Open Navigation Menu"
+            title="Menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Optional expandable search bar -->
+    <div class="search-drawer hidden" id="searchDrawer">
+      <div class="container search-drawer-inner">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Filter by subject name, subject code (e.g. 25BECSE301), semester, or fee type..."
+          aria-label="Filter fees"
+        />
+        <button type="button" class="search-clear-btn" id="searchClearBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Main Portal Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+          <span class="breadcrumb-muted">Dashboard</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-active" id="breadcrumbActive">Fees / Print Receipt</span>
+        </nav>
+
+        <!-- Radio Mode Switcher -->
+        <div class="mode-switcher" role="radiogroup" aria-label="Fee View Mode">
+          <label class="radio-option">
+            <input type="radio" name="feeMode" value="pending" id="modePending" checked />
+            <span class="radio-custom" aria-hidden="true"></span>
+            <span class="radio-label">Fees Pending</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="feeMode" value="receipt" id="modeReceipt" />
+            <span class="radio-custom" aria-hidden="true"></span>
+            <span class="radio-label">Fees/Print Receipt</span>
+          </label>
+        </div>
+
+        <!-- Section Heading with Coral-Red Underline Accent + Gray Divider -->
+        <div class="section-heading-wrap">
+          <h1 class="section-heading" id="sectionHeading">Fees Pending</h1>
+          <div class="section-divider-track" aria-hidden="true">
+            <span class="section-divider-accent"></span>
+            <span class="section-divider-line"></span>
+          </div>
+        </div>
+
+        <!-- Main Fee Table Card -->
+        <section class="table-section" aria-live="polite">
+          <div class="table-responsive">
+            <table class="fee-table" id="feeTable">
+              <thead id="feeTableHead">
+                <!-- Populated dynamically by app.js -->
+              </thead>
+              <tbody id="feeTableBody">
+                <!-- Populated dynamically by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Total Payment Summary Bar (Visible in Fees Pending mode) -->
+        <section class="payment-summary-bar" id="paymentSummaryBar" aria-label="Total Payment Summary">
+          <div class="summary-left">
+            <button type="button" class="btn-select-toggle" id="selectAllToggleBtn">
+              Deselect All
+            </button>
+            <button type="button" class="btn-unpay-all hidden" id="unpayAllBtn">
+              Unpay Paid (Make Pending)
+            </button>
+            <div class="summary-count-wrap">
+              <span class="summary-count" id="selectedCountText">8 of 8 Subjects Selected</span>
+              <span class="summary-subtext" id="pendingHintText">EXAMINATION FEE • Academic Year 2627 • SEM 3</span>
+            </div>
+          </div>
+
+          <div class="summary-right">
+            <div class="summary-total-box">
+              <span class="summary-total-label">Total Payable</span>
+              <span class="summary-total-amount" id="totalPayableText">₹4,000</span>
+            </div>
+            <button type="button" class="btn-pay-total" id="payTotalBtn">
+              Pay Total ₹4,000
+            </button>
+          </div>
+        </section>
+
+        <!-- All Paid Banner (shown in Fees Pending when all 8 subjects are paid) -->
+        <section class="all-paid-banner hidden" id="allPaidBanner">
+          <div class="all-paid-content">
+            <div class="all-paid-badge">✓</div>
+            <div>
+              <h3>All SEM 3 Examination Fees Paid (₹4,000)</h3>
+              <p>All 8 subjects are cleared. You can download or print your official receipts under Fees/Print Receipt.</p>
+            </div>
+          </div>
+          <div class="all-paid-actions">
+            <button type="button" class="btn-unpay-all" id="allPaidUnpayBtn">
+              Unpay All (Make Pending)
+            </button>
+            <button type="button" class="btn-view-receipts" id="switchToReceiptsBtn">
+              View Fees/Print Receipt
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-main">
+        <div class="container footer-main-inner">
+          <div class="footer-brand">
+            <svg class="university-crest footer-crest" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M8 10 L32 4 L56 10 V34 C56 50 44 62 32 68 C20 62 8 50 8 34 V10 Z"
+                fill="rgba(255,255,255,0.08)"
+                stroke="#ffffff"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M13 14 L32 9 L51 14 V33 C51 46 41 56 32 61 C23 56 13 46 13 33 V14 Z"
+                stroke="#ffffff"
+                stroke-width="1.2"
+                stroke-opacity="0.85"
+                fill="none"
+              />
+              <circle cx="32" cy="21" r="4.5" stroke="#ffffff" stroke-width="1.5" />
+              <path d="M20 34 C24 31 29 32 32 35 C35 32 40 31 44 34 V45 C40 42 35 43 32 46 C29 43 24 42 20 45 V34 Z" stroke="#ffffff" stroke-width="1.5" fill="rgba(255,255,255,0.12)" />
+              <line x1="32" y1="35" x2="32" y2="46" stroke="#ffffff" stroke-width="1.4" />
+              <path d="M18 52 H46" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-brand-text">
+              <div class="footer-brand-title">SAPTHAGIRI NPS</div>
+              <div class="footer-brand-subtitle">UNIVERSITY</div>
+              <div class="footer-brand-tagline">UNMATCHED EXCELLENCE, UNLIMITED POTENTIAL</div>
+            </div>
+          </div>
+
+          <span class="footer-vertical-divider" aria-hidden="true"></span>
+
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="#facebook" class="social-link" aria-label="Facebook" onclick="return false;">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+            </a>
+            <a href="#twitter" class="social-link" aria-label="Twitter" onclick="return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+            <a href="#instagram" class="social-link" aria-label="Instagram" onclick="return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#linkedin" class="social-link" aria-label="LinkedIn" onclick="return false;">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-copyright">
+        <div class="container">
+          © Copyright - 2026. All Rights Reserved by Sapthagiri NPS University
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Navigation Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="nav-drawer hidden" id="navDrawer" aria-label="Portal Navigation">
+    <div class="drawer-header">
+      <span>Student Portal Menu</span>
+      <button type="button" class="modal-close-btn" id="drawerCloseBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    <nav class="drawer-links">
+      <button type="button" class="drawer-link" data-nav="pending">Fees Pending (SEM 3 Exam)</button>
+      <button type="button" class="drawer-link" data-nav="receipt">Fees / Print Receipt</button>
+      <button type="button" class="drawer-link" data-nav="reset">Reset MVP Demo State</button>
+    </nav>
+    <div class="drawer-student-card">
+      <div class="drawer-card-title">Active Student Session</div>
+      <div>Aarav Sharma (25BECSE042)</div>
+      <div>B.E. Computer Science &amp; Engineering</div>
+      <div>Academic Year 2627 • SEM 3</div>
+    </div>
+  </aside>
+
+  <!-- Payment Modal -->
+  <div class="modal-backdrop hidden" id="paymentModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="paymentModalTitle">Confirm Examination Fee Payment</h2>
+          <p class="modal-subtitle">Sapthagiri NPS University • Secure Payment Gateway (MVP)</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closePaymentModalBtn" aria-label="Close payment modal">&times;</button>
+      </div>
+
+      <div class="modal-body" id="paymentModalBody">
+        <!-- Payment Form State -->
+        <div id="paymentFormView">
+          <div class="payment-order-summary">
+            <div class="order-summary-header">
+              <span>Fee Summary</span>
+              <span class="order-badge" id="modalSubjectCountBadge">8 Subjects</span>
+            </div>
+            <ul class="order-items-list" id="modalOrderItems"></ul>
+            <div class="order-total-row">
+              <span>Total Payable Amount</span>
+              <strong id="modalTotalAmount">₹4,000</strong>
+            </div>
+          </div>
+
+          <div class="payment-tabs" role="tablist" aria-label="Payment Method">
+            <button type="button" class="pay-tab active" data-method="upi" role="tab" aria-selected="true">UPI</button>
+            <button type="button" class="pay-tab" data-method="card" role="tab" aria-selected="false">Debit/Credit Card</button>
+            <button type="button" class="pay-tab" data-method="netbanking" role="tab" aria-selected="false">Net Banking</button>
+          </div>
+
+          <!-- UPI Panel -->
+          <div class="pay-panel" id="panel-upi">
+            <label class="field-label" for="upiIdInput">UPI ID / VPA</label>
+            <input type="text" id="upiIdInput" class="field-input" value="aarav.sharma@okaxis" placeholder="yourname@upi" />
+            <div class="upi-apps-row">
+              <button type="button" class="upi-chip active" data-upi="aarav.sharma@okaxis">Google Pay</button>
+              <button type="button" class="upi-chip" data-upi="aarav.sharma@ybl">PhonePe</button>
+              <button type="button" class="upi-chip" data-upi="aarav.sharma@paytm">Paytm</button>
+              <button type="button" class="upi-chip" data-upi="aarav.sharma@upi">BHIM UPI</button>
+            </div>
+          </div>
+
+          <!-- Card Panel -->
+          <div class="pay-panel hidden" id="panel-card">
+            <label class="field-label" for="cardNumberInput">Card Number</label>
+            <input type="text" id="cardNumberInput" class="field-input" value="4532 •••• •••• 8914" maxlength="19" />
+            <div class="field-row-2">
+              <div>
+                <label class="field-label" for="cardExpiryInput">Expiry (MM/YY)</label>
+                <input type="text" id="cardExpiryInput" class="field-input" value="08/29" maxlength="5" />
+              </div>
+              <div>
+                <label class="field-label" for="cardCvvInput">CVV</label>
+                <input type="password" id="cardCvvInput" class="field-input" value="742" maxlength="4" />
+              </div>
+            </div>
+            <label class="field-label" for="cardNameInput">Cardholder Name</label>
+            <input type="text" id="cardNameInput" class="field-input" value="Aarav Sharma" />
+          </div>
+
+          <!-- Net Banking Panel -->
+          <div class="pay-panel hidden" id="panel-netbanking">
+            <label class="field-label" for="bankSelect">Select Bank</label>
+            <select id="bankSelect" class="field-input">
+              <option value="State Bank of India">State Bank of India (SBI)</option>
+              <option value="HDFC Bank">HDFC Bank</option>
+              <option value="ICICI Bank">ICICI Bank</option>
+              <option value="Canara Bank">Canara Bank</option>
+              <option value="Axis Bank">Axis Bank</option>
+            </select>
+            <div class="upi-apps-row">
+              <button type="button" class="bank-chip active" data-bank="State Bank of India">SBI</button>
+              <button type="button" class="bank-chip" data-bank="HDFC Bank">HDFC</button>
+              <button type="button" class="bank-chip" data-bank="ICICI Bank">ICICI</button>
+              <button type="button" class="bank-chip" data-bank="Canara Bank">Canara</button>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="cancelPaymentBtn">Cancel</button>
+            <button type="button" class="btn-confirm-pay" id="confirmPayBtn">
+              Confirm &amp; Pay ₹4,000
+            </button>
+          </div>
+        </div>
+
+        <!-- Payment Success State -->
+        <div id="paymentSuccessView" class="hidden">
+          <div class="success-icon-circle">✓</div>
+          <h3 class="success-title">Payment Successful!</h3>
+          <p class="success-desc" id="successDescText">Your examination fee has been confirmed and your receipt is ready.</p>
+          <div class="success-receipt-meta">
+            <div><span>Reference ID</span><strong id="successRefId">SNPSU-EXM-2627-1042</strong></div>
+            <div><span>Receipt Date</span><strong id="successReceiptDate">29/11/2026</strong></div>
+            <div><span>Payment Mode</span><strong id="successMethod">UPI</strong></div>
+            <div><span>Amount Paid</span><strong id="successAmount">₹4,000</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="successDoneBtn">Stay on Fees Pending</button>
+            <button type="button" class="btn-confirm-pay" id="successViewReceiptBtn">Go to Fees/Print Receipt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Preview & Print Modal -->
+  <div class="modal-backdrop hidden" id="receiptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header no-print">
+        <div>
+          <h2 id="receiptModalTitle">Official Fee Receipt</h2>
+          <p class="modal-subtitle" id="receiptModalSubtitle">Sapthagiri NPS University — Printable Receipt</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeReceiptModalBtn" aria-label="Close receipt modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="receipt-sheet" id="printableReceiptSheet">
+          <div class="receipt-sheet-header">
+            <div class="receipt-uni-block">
+              <div class="receipt-uni-title">SAPTHAGIRI NPS UNIVERSITY</div>
+              <div class="receipt-uni-sub">Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560057</div>
+            </div>
+            <div class="receipt-badge-box">
+              <span class="receipt-paid-stamp" id="receiptStamp">PAID</span>
+            </div>
+          </div>
+
+          <div class="receipt-meta-grid">
+            <div><span>Student Name:</span> <strong>Aarav Sharma</strong></div>
+            <div><span>USN / Reg No:</span> <strong>25BECSE042</strong></div>
+            <div><span>Receipt No:</span> <strong id="rMetaRef">-</strong></div>
+            <div><span>Receipt Date:</span> <strong id="rMetaDate">-</strong></div>
+            <div><span>Academic Year:</span> <strong id="rMetaYear">-</strong></div>
+            <div><span>Semester:</span> <strong id="rMetaSem">-</strong></div>
+          </div>
+
+          <table class="receipt-detail-table">
+            <thead>
+              <tr>
+                <th>Fee Type / Subject</th>
+                <th>Status</th>
+                <th class="text-right">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="receiptDetailBody"></tbody>
+          </table>
+
+          <div class="receipt-note">
+            This is a system-generated receipt from the Sapthagiri NPS University Student Portal.
+          </div>
+        </div>
+
+        <div class="modal-actions no-print">
+          <button type="button" class="btn-secondary" id="downloadReceiptBtn">Download Receipt (.txt)</button>
+          <button type="button" class="btn-confirm-pay" id="printReceiptBtn">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
